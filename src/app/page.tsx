@@ -5,12 +5,12 @@ import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion"
 import dynamic from "next/dynamic";
 import {
   Zap, Settings, Shield, Phone, Mail, MapPin,
-  ChevronDown, Menu, X, ArrowRight, Cpu, Gauge,
-  Bolt, CircuitBoard, Factory, Eye, Flame,
+  ChevronDown, Menu, X, ArrowRight, Gauge,
+  Bolt, Factory, Eye, Flame,
   Building2, GraduationCap, PenTool, Sun,
-  Recycle, ClipboardCheck, Wrench, Users,
+  Wrench, Users,
   Award, Target, Lightbulb, Globe, CheckCircle,
-  Star, ChevronRight,
+  Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
