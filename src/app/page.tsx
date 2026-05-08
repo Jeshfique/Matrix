@@ -136,20 +136,34 @@ function RotatingCube() {
   );
 }
 
-// ─── Electric Particles (lightweight CSS) ─────────────────
+// ─── Electric Particles (lightweight CSS, deterministic) ──
+// Using a simple seeded PRNG to avoid hydration mismatches
+function seededRandom(seed: number) {
+  const x = Math.sin(seed * 9301 + 49297) * 233280;
+  return x - Math.floor(x);
+}
+
 function ElectricParticles() {
+  const particles = Array.from({ length: 20 }).map((_, i) => ({
+    left: seededRandom(i * 5 + 1) * 100,
+    top: seededRandom(i * 5 + 2) * 100,
+    delay: seededRandom(i * 5 + 3) * 5,
+    duration: 3 + seededRandom(i * 5 + 4) * 4,
+    opacity: 0.3 + seededRandom(i * 5 + 5) * 0.5,
+  }));
+
   return (
     <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
-      {Array.from({ length: 20 }).map((_, i) => (
+      {particles.map((p, i) => (
         <div
           key={i}
           className="absolute w-1 h-1 bg-cyan-400 rounded-full animate-float"
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 5}s`,
-            animationDuration: `${3 + Math.random() * 4}s`,
-            opacity: 0.3 + Math.random() * 0.5,
+            left: `${p.left}%`,
+            top: `${p.top}%`,
+            animationDelay: `${p.delay}s`,
+            animationDuration: `${p.duration}s`,
+            opacity: p.opacity,
             boxShadow: `0 0 6px rgba(0,212,255,0.6)`,
           }}
         />
