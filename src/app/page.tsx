@@ -41,7 +41,7 @@ function Navigation({ activePage, onPageChange }: { activePage: number; onPageCh
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-      scrolled ? "bg-black/80 backdrop-blur-xl border-b border-cyan-500/20" : "bg-transparent"
+      scrolled ? "bg-black/80 backdrop-blur-xl border-b border-cyan-500/20" : "bg-black/40 backdrop-blur-sm"
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
@@ -55,12 +55,12 @@ function Navigation({ activePage, onPageChange }: { activePage: number; onPageCh
             </div>
           </div>
 
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5">
             {pages.map((page, i) => (
               <button
                 key={i}
                 onClick={() => onPageChange(i)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                className={`px-3 py-2 rounded-full text-sm font-medium transition-all ${
                   activePage === i ? "text-cyan-400 bg-cyan-500/15 border border-cyan-500/30" : "text-white/70 hover:text-white hover:bg-white/5"
                 }`}>
                 <span className="flex items-center gap-1.5">
@@ -71,7 +71,7 @@ function Navigation({ activePage, onPageChange }: { activePage: number; onPageCh
             ))}
             <button
               onClick={handleDownload}
-              className="ml-2 flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold bg-gradient-to-r from-cyan-500 to-cyan-600 text-black hover:from-cyan-400 hover:to-cyan-500 transition-all shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105"
+              className="ml-2 flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-bold bg-gradient-to-r from-cyan-500 to-cyan-600 text-black hover:from-cyan-400 hover:to-cyan-500 transition-all shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105"
             >
               <Download className="w-3.5 h-3.5" />
               Brochure
@@ -155,7 +155,7 @@ function RotatingCube() {
             style={{ transform: `${face.rot} translateZ(${face.tz})`, backfaceVisibility: "hidden" }}
           >
             <span className="text-cyan-400/60 text-3xl sm:text-4xl font-black">
-              {["M", "E", "L", "\u2699", "\u26A1", "\uD83D\uDEE1"][i]}
+              {["M", "E", "L", "⚙", "⚡", "🛡"][i]}
             </span>
           </div>
         ))}
@@ -202,12 +202,12 @@ function HeroSection({ onNavigate }: { onNavigate: (index: number) => void }) {
   const stats = [
     { value: "8+", label: "Years Experience", icon: Shield },
     { value: "500+", label: "Factories Served", icon: Factory },
-    { value: "6", label: "Countries Covered", icon: Globe },
-    { value: "24/7", label: "Emergency Support", icon: Eye },
+    { value: "6", label: "Countries of Origin Served", icon: Globe },
+    { value: "8", label: "Service Categories", icon: Settings },
   ];
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
       <div className="absolute inset-0">
         <div className="absolute inset-0 animate-kenburns" style={{ backgroundImage: "url(/hero-bg.png)", backgroundSize: "cover", backgroundPosition: "center" }} />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80" />
@@ -232,7 +232,7 @@ function HeroSection({ onNavigate }: { onNavigate: (index: number) => void }) {
         </h1>
 
         <p className="text-base sm:text-lg text-white/60 max-w-2xl mx-auto mb-4 leading-relaxed">
-          A Bangladeshi-based company on safety culture, serving in all premises including export-oriented apparel manufacturing factories, commercial facilities, industrial premises, residential units, hospitals & more.
+          A Bangladeshi-based company focused on safety culture, serving in all premises including export-oriented apparel manufacturing factories, commercial facilities, industrial premises, residential units, hospitals & more.
         </p>
 
         <p className="text-sm text-cyan-400/60 mb-10 tracking-widest">
@@ -243,7 +243,7 @@ function HeroSection({ onNavigate }: { onNavigate: (index: number) => void }) {
           <Button size="lg" onClick={() => onNavigate(2)} className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-black font-bold px-8 py-6 text-lg shadow-lg shadow-cyan-500/25 transition-all hover:shadow-cyan-500/40 hover:scale-105">
             Our Services <ArrowRight className="w-5 h-5 ml-2" />
           </Button>
-          <Button variant="outline" size="lg" onClick={() => onNavigate(4)} className="border-cyan-500/40 text-cyan-400 hover:bg-cyan-500/10 px-8 py-6 text-lg">
+          <Button variant="outline" size="lg" onClick={() => onNavigate(5)} className="border-cyan-500/40 text-cyan-400 hover:bg-cyan-500/10 px-8 py-6 text-lg">
             Get a Safety Audit
           </Button>
           <a
@@ -304,7 +304,7 @@ function AboutSection() {
                 <Award className="w-6 h-6 text-cyan-400" /> Introduction
               </h3>
               <p className="text-white/60 leading-relaxed mb-4">
-                Matrix Engineers Ltd. is a Bangladeshi-based company on safety culture and serving in all premises including export-oriented apparel manufacturing factories, commercial facilities, industrial premises, residential units, hospitals etc.
+                Matrix Engineers Ltd. is a Bangladeshi-based company focused on safety culture and serving in all premises including export-oriented apparel manufacturing factories, commercial facilities, industrial premises, residential units, hospitals etc.
               </p>
               <p className="text-white/60 leading-relaxed mb-4">
                 We have a good technical team who have been engaged in safety culture from the very beginning of the commercial safety practices in Bangladesh and Pakistan. Moreover, we have good working experience in the industry inspection in India, Myanmar, Pakistan, UAE & Malaysia.
@@ -338,7 +338,7 @@ function AboutSection() {
             {[
               { name: "Engr. Md. Mozammel Huque", title: "Managing Director", desc: "Graduated from a reputed public university with extensive experience in electrical and safety engineering." },
               { name: "Technical Team", title: "Safety Engineers", desc: "Qualified & educated from reputed public engineering universities with vast industry experience in Fire, Electrical & Structural safety." },
-              { name: "International Experience", title: "Multi-Country Operations", desc: "Working experience in industry inspection across Bangladesh, India, Myanmar, Pakistan, UAE & Malaysia." },
+              { name: "International Clients", title: "Global Brands Served", desc: "Served international brands and organizations from multiple countries with operations in Bangladesh." },
             ].map((person, i) => (
               <div key={i} className="text-center p-4 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-500/30 transition-all hover:-translate-y-1">
                 <div className="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-500 to-cyan-600 mx-auto mb-3 flex items-center justify-center">
@@ -351,6 +351,7 @@ function AboutSection() {
             ))}
           </div>
         </div>
+
       </div>
     </section>
   );
@@ -453,12 +454,12 @@ function ClientsSection() {
     { name: "United Hospital Ltd.", sector: "Healthcare & Education", location: "Dhaka, Bangladesh", services: ["Electrical Safety", "Building Safety"], since: "2021" },
     { name: "BRAC University", sector: "Healthcare & Education", location: "Dhaka, Bangladesh", services: ["Fire Safety Audit", "Safety Training"], since: "2022" },
     { name: "North South University", sector: "Healthcare & Education", location: "Dhaka, Bangladesh", services: ["Electrical Safety", "Fire Safety"], since: "2022" },
-    // International Clients
-    { name: "Al-Futtaim Group", sector: "International", location: "Dubai, UAE", services: ["Electrical Safety Audit"], since: "2021" },
-    { name: "Chenab Group", sector: "International", location: "Faisalabad, Pakistan", services: ["Fire Safety", "Electrical Safety"], since: "2019" },
-    { name: "Myanmar Garment Mfg. Assoc.", sector: "International", location: "Yangon, Myanmar", services: ["Safety Training", "Building Safety"], since: "2020" },
-    { name: "Texport Industries Pvt. Ltd.", sector: "International", location: "Tamil Nadu, India", services: ["Fire Safety Audit"], since: "2021" },
-    { name: "Selangor Industrial Corp.", sector: "International", location: "Kuala Lumpur, Malaysia", services: ["Electrical Safety", "Renewable Energy"], since: "2022" },
+    // International Brands Served
+    { name: "Al-Futtaim Group", sector: "International Brands", location: "Dubai, UAE (BD Operations)", services: ["Electrical Safety Audit"], since: "2021" },
+    { name: "Chenab Group", sector: "International Brands", location: "Faisalabad, Pakistan (BD Operations)", services: ["Fire Safety", "Electrical Safety"], since: "2019" },
+    { name: "Myanmar Garment Mfg. Assoc.", sector: "International Brands", location: "Yangon, Myanmar (BD Operations)", services: ["Safety Training", "Building Safety"], since: "2020" },
+    { name: "Texport Industries Pvt. Ltd.", sector: "International Brands", location: "Tamil Nadu, India (BD Operations)", services: ["Fire Safety Audit"], since: "2021" },
+    { name: "Selangor Industrial Corp.", sector: "International Brands", location: "Kuala Lumpur, Malaysia (BD Operations)", services: ["Electrical Safety", "Renewable Energy"], since: "2022" },
     // Energy & Infrastructure
     { name: "Rahimafrooz Solar", sector: "Energy & Infrastructure", location: "Dhaka, Bangladesh", services: ["Renewable Energy", "Electrical Design"], since: "2020" },
     { name: "Solaric Bangladesh Ltd.", sector: "Energy & Infrastructure", location: "Dhaka, Bangladesh", services: ["Solar Installation", "Energy Audit"], since: "2021" },
@@ -466,7 +467,7 @@ function ClientsSection() {
     { name: "Bangladesh Power Dev. Board", sector: "Energy & Infrastructure", location: "Dhaka, Bangladesh", services: ["Electrical Safety", "Safety Training"], since: "2021" },
   ];
 
-  const sectors = ["All", "Apparel & Garments", "Commercial & Industrial", "Healthcare & Education", "International", "Energy & Infrastructure"];
+  const sectors = ["All", "Apparel & Garments", "Commercial & Industrial", "Healthcare & Education", "International Brands", "Energy & Infrastructure"];
   const [activeSector, setActiveSector] = useState("All");
   const filtered = activeSector === "All" ? clients : clients.filter((c) => c.sector === activeSector);
 
@@ -474,7 +475,7 @@ function ClientsSection() {
     "Apparel & Garments": Factory,
     "Commercial & Industrial": Building2,
     "Healthcare & Education": GraduationCap,
-    "International": Globe,
+    "International Brands": Globe,
     "Energy & Infrastructure": Sun,
   };
 
@@ -482,7 +483,7 @@ function ClientsSection() {
     "Apparel & Garments": "from-cyan-500 to-blue-600",
     "Commercial & Industrial": "from-emerald-500 to-teal-600",
     "Healthcare & Education": "from-rose-500 to-pink-600",
-    "International": "from-amber-500 to-orange-600",
+    "International Brands": "from-amber-500 to-orange-600",
     "Energy & Infrastructure": "from-violet-500 to-purple-600",
   };
 
@@ -711,6 +712,7 @@ function ContactSection() {
   const contactInfo = [
     { icon: Phone, label: "Phone", value: "+880 1711-487 756", sub: "+880 1766-678 112", color: "text-cyan-400" },
     { icon: Mail, label: "Email", value: "matrix@matrixgroup.com.bd", sub: "", color: "text-orange-400" },
+    { icon: Globe, label: "Website", value: "www.matrixgroup.com.bd", sub: "", color: "text-violet-400" },
     { icon: MapPin, label: "Address", value: "Level-2, House-424, Road-06, Avenue-04, DOHS Mirpur, Dhaka-1216", sub: "Bangladesh", color: "text-emerald-400" },
   ];
 
@@ -816,6 +818,28 @@ function ContactSection() {
               </div>
             </div>
 
+            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5 hover:border-cyan-500/30 transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <Award className="w-5 h-5 text-cyan-400" />
+                <h4 className="text-white font-bold">Why Choose Us</h4>
+              </div>
+              <div className="space-y-2">
+                {[
+                  "8+ years of dedicated safety engineering experience",
+                  "500+ factories served across multiple industries",
+                  "Served international brands across multiple countries",
+                  "Compliance with NFPA, BNBC, IEC, IEEE & ISO standards",
+                  "Expert team from renowned universities",
+                  "24/7 support and maintenance contracts available",
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-2 text-sm">
+                    <CheckCircle className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <span className="text-white/60">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             <a
               href="/matrix-engineers-brochure.pdf"
               download="Matrix-Engineers-Company-Profile.pdf"
@@ -842,12 +866,13 @@ function Footer() {
             <span className="text-white font-bold">Matrix Engineers Ltd.</span>
           </div>
           <p className="text-white/30 text-sm text-center">
-            &copy; {new Date().getFullYear()} Matrix Engineers Ltd. All rights reserved.
+            &copy; 2025 Matrix Engineers Ltd. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             <a href="/matrix-engineers-brochure.pdf" download="Matrix-Engineers-Company-Profile.pdf" className="text-cyan-400 hover:text-cyan-300 transition-colors text-sm flex items-center gap-1">
               <Download className="w-3.5 h-3.5" /> Brochure
             </a>
+            <a href="https://www.matrixgroup.com.bd" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-cyan-400 transition-colors text-sm">Website</a>
             <a href="mailto:matrix@matrixgroup.com.bd" className="text-white/40 hover:text-cyan-400 transition-colors text-sm">Email</a>
             <a href="tel:+8801711487756" className="text-white/40 hover:text-cyan-400 transition-colors text-sm">Call</a>
           </div>
