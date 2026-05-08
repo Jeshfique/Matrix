@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import {
   Zap, Settings, Shield, Phone, Mail, MapPin,
   ChevronDown, Menu, X, ArrowRight,
   Bolt, Factory, Eye, Flame,
   Building2, GraduationCap, PenTool, Sun,
   Wrench, Users, Award, Target, Lightbulb, Globe,
-  CheckCircle, Star, Gauge,
+  CheckCircle, Star, Gauge, Download,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
@@ -31,6 +31,13 @@ function Navigation({ activePage, onPageChange }: { activePage: number; onPageCh
     { label: "Contact", icon: Phone, id: "contact" },
   ];
 
+  const handleDownload = () => {
+    const link = document.createElement("a");
+    link.href = "/matrix-engineers-brochure.pdf";
+    link.download = "Matrix-Engineers-Company-Profile.pdf";
+    link.click();
+  };
+
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
       scrolled ? "bg-black/80 backdrop-blur-xl border-b border-cyan-500/20" : "bg-transparent"
@@ -53,7 +60,7 @@ function Navigation({ activePage, onPageChange }: { activePage: number; onPageCh
                 key={i}
                 onClick={() => onPageChange(i)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                  activePage === i ? "text-cyan-400 bg-cyan-500/15 border border-cyan-500/30" : "text-white/70 hover:text-white"
+                  activePage === i ? "text-cyan-400 bg-cyan-500/15 border border-cyan-500/30" : "text-white/70 hover:text-white hover:bg-white/5"
                 }`}>
                 <span className="flex items-center gap-1.5">
                   <page.icon className="w-3.5 h-3.5" />
@@ -61,11 +68,23 @@ function Navigation({ activePage, onPageChange }: { activePage: number; onPageCh
                 </span>
               </button>
             ))}
+            <button
+              onClick={handleDownload}
+              className="ml-2 flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold bg-gradient-to-r from-cyan-500 to-cyan-600 text-black hover:from-cyan-400 hover:to-cyan-500 transition-all shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Brochure
+            </button>
           </div>
 
-          <button onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden text-white/80 hover:text-cyan-400 p-2">
-            {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          <div className="lg:hidden flex items-center gap-2">
+            <button onClick={handleDownload} className="text-cyan-400 hover:text-cyan-300 p-2" title="Download Brochure">
+              <Download className="w-5 h-5" />
+            </button>
+            <button onClick={() => setMenuOpen(!menuOpen)} className="text-white/80 hover:text-cyan-400 p-2">
+              {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -83,6 +102,13 @@ function Navigation({ activePage, onPageChange }: { activePage: number; onPageCh
                 {page.label}
               </button>
             ))}
+            <button
+              onClick={() => { handleDownload(); setMenuOpen(false); }}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-bold bg-gradient-to-r from-cyan-500 to-cyan-600 text-black mt-2"
+            >
+              <Download className="w-5 h-5" />
+              Download Brochure
+            </button>
           </div>
         </div>
       )}
@@ -219,6 +245,14 @@ function HeroSection({ onNavigate }: { onNavigate: (index: number) => void }) {
           <Button variant="outline" size="lg" onClick={() => onNavigate(4)} className="border-cyan-500/40 text-cyan-400 hover:bg-cyan-500/10 px-8 py-6 text-lg">
             Get a Safety Audit
           </Button>
+          <a
+            href="/matrix-engineers-brochure.pdf"
+            download="Matrix-Engineers-Company-Profile.pdf"
+            className="inline-flex items-center gap-2 px-8 py-6 text-lg font-bold rounded-xl border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 transition-all hover:scale-105 bg-emerald-500/5"
+          >
+            <Download className="w-5 h-5" />
+            Download Brochure
+          </a>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
@@ -617,6 +651,15 @@ function ContactSection() {
                 ))}
               </div>
             </div>
+
+            <a
+              href="/matrix-engineers-brochure.pdf"
+              download="Matrix-Engineers-Company-Profile.pdf"
+              className="flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-black font-bold py-4 px-6 rounded-2xl text-base shadow-lg shadow-cyan-500/25 transition-all hover:shadow-cyan-500/40 hover:scale-[1.02]"
+            >
+              <Download className="w-5 h-5" />
+              Download Company Brochure
+            </a>
           </div>
         </div>
       </div>
@@ -638,6 +681,9 @@ function Footer() {
             &copy; {new Date().getFullYear()} Matrix Engineers Ltd. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
+            <a href="/matrix-engineers-brochure.pdf" download="Matrix-Engineers-Company-Profile.pdf" className="text-cyan-400 hover:text-cyan-300 transition-colors text-sm flex items-center gap-1">
+              <Download className="w-3.5 h-3.5" /> Brochure
+            </a>
             <a href="mailto:matrix@matrixgroup.com.bd" className="text-white/40 hover:text-cyan-400 transition-colors text-sm">Email</a>
             <a href="tel:+8801711487756" className="text-white/40 hover:text-cyan-400 transition-colors text-sm">Call</a>
           </div>
@@ -650,18 +696,21 @@ function Footer() {
 // ─── Main Page ────────────────────────────────────────────
 export default function HomePage() {
   const [activePage, setActivePage] = useState(0);
-  const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const SECTION_IDS = ["hero", "about", "services", "gallery", "contact"];
 
   const scrollToSection = useCallback((index: number) => {
     setActivePage(index);
-    sectionRefs.current[index]?.scrollIntoView({ behavior: "smooth" });
+    const el = document.getElementById(SECTION_IDS[index]);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      const sectionIds = ["hero", "about", "services", "gallery", "contact"];
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sectionIds[i]);
+      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
+        const el = document.getElementById(SECTION_IDS[i]);
         if (el && el.getBoundingClientRect().top <= 200) {
           setActivePage(i);
           break;
@@ -676,11 +725,11 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col bg-black">
       <Navigation activePage={activePage} onPageChange={scrollToSection} />
       <main className="flex-1">
-        <div ref={(el) => { sectionRefs.current[0] = el; }}><HeroSection onNavigate={scrollToSection} /></div>
-        <div ref={(el) => { sectionRefs.current[1] = el; }}><AboutSection /></div>
-        <div ref={(el) => { sectionRefs.current[2] = el; }}><ServicesSection /></div>
-        <div ref={(el) => { sectionRefs.current[3] = el; }}><GallerySection /></div>
-        <div ref={(el) => { sectionRefs.current[4] = el; }}><ContactSection /></div>
+        <HeroSection onNavigate={scrollToSection} />
+        <AboutSection />
+        <ServicesSection />
+        <GallerySection />
+        <ContactSection />
       </main>
       <Footer />
     </div>
