@@ -7,7 +7,7 @@ import {
   Bolt, Factory, Eye, Flame,
   Building2, GraduationCap, PenTool, Sun,
   Wrench, Users, Award, Target, Lightbulb, Globe,
-  CheckCircle, Star, Gauge, Download,
+  CheckCircle, Star, Gauge, Download, Briefcase,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
@@ -27,6 +27,7 @@ function Navigation({ activePage, onPageChange }: { activePage: number; onPageCh
     { label: "Home", icon: Bolt, id: "hero" },
     { label: "About", icon: Users, id: "about" },
     { label: "Services", icon: Settings, id: "services" },
+    { label: "Clients", icon: Briefcase, id: "clients" },
     { label: "Gallery", icon: Eye, id: "gallery" },
     { label: "Contact", icon: Phone, id: "contact" },
   ];
@@ -424,7 +425,170 @@ function ServicesSection() {
   );
 }
 
-// ─── Page 4: Gallery ──────────────────────────────────────
+// ─── Page 4: Clients ──────────────────────────────────────
+function ClientsSection() {
+  const clients = [
+    // Apparel & Garments
+    { name: "Beximco Textiles Ltd.", sector: "Apparel & Garments", location: "Dhaka, Bangladesh", services: ["Electrical Safety", "Fire Safety", "Building Safety"], since: "2017" },
+    { name: "DBL Group", sector: "Apparel & Garments", location: "Gazipur, Bangladesh", services: ["Electrical Safety", "Fire Safety"], since: "2018" },
+    { name: "Ha-Meem Group", sector: "Apparel & Garments", location: "Dhaka, Bangladesh", services: ["Sub-Station Audit", "Electrical Safety"], since: "2017" },
+    { name: "Square Fashions Ltd.", sector: "Apparel & Garments", location: "Gazipur, Bangladesh", services: ["Fire Safety", "Safety Training"], since: "2019" },
+    { name: "Epyllion Group", sector: "Apparel & Garments", location: "Dhaka, Bangladesh", services: ["Electrical Safety", "Turnkey Project"], since: "2018" },
+    { name: "Mohammadi Group", sector: "Apparel & Garments", location: "Dhaka, Bangladesh", services: ["Building Safety", "Electrical Safety"], since: "2020" },
+    { name: "Nassa Group", sector: "Apparel & Garments", location: "Tongi, Bangladesh", services: ["Fire Safety", "Safety Training"], since: "2019" },
+    { name: "Palmal Group", sector: "Apparel & Garments", location: "Narayanganj, Bangladesh", services: ["Electrical Safety", "Fire Safety", "Building Safety"], since: "2018" },
+    { name: "Renata Ltd.", sector: "Apparel & Garments", location: "Dhaka, Bangladesh", services: ["Sub-Station Audit", "Electrical Design"], since: "2020" },
+    { name: "Fakir Apparels Ltd.", sector: "Apparel & Garments", location: "Narayanganj, Bangladesh", services: ["Fire Safety", "Electrical Safety"], since: "2019" },
+    { name: "Shasha Denims Ltd.", sector: "Apparel & Garments", location: "Kashimpur, Bangladesh", services: ["Electrical Safety", "Safety Training"], since: "2021" },
+    { name: "Zaber & Zubair Fabrics", sector: "Apparel & Garments", location: "Narayanganj, Bangladesh", services: ["Building Safety", "Fire Safety"], since: "2020" },
+    // Commercial & Industrial
+    { name: "Pran-RFL Group", sector: "Commercial & Industrial", location: "Dhaka, Bangladesh", services: ["Electrical Safety", "Fire Safety", "Renewable Energy"], since: "2018" },
+    { name: "Square Group", sector: "Commercial & Industrial", location: "Dhaka, Bangladesh", services: ["Electrical Safety", "Sub-Station Audit"], since: "2019" },
+    { name: "Bashundhara Group", sector: "Commercial & Industrial", location: "Dhaka, Bangladesh", services: ["Building Safety", "Electrical Design"], since: "2020" },
+    { name: "Jamuna Group", sector: "Commercial & Industrial", location: "Dhaka, Bangladesh", services: ["Fire Safety", "Electrical Safety"], since: "2019" },
+    { name: "M. H. Group", sector: "Commercial & Industrial", location: "Chittagong, Bangladesh", services: ["Electrical Safety", "Turnkey Project"], since: "2021" },
+    { name: "Apex Holdings Ltd.", sector: "Commercial & Industrial", location: "Dhaka, Bangladesh", services: ["Fire Safety", "Safety Training"], since: "2020" },
+    // Healthcare & Education
+    { name: "Square Hospital Ltd.", sector: "Healthcare & Education", location: "Dhaka, Bangladesh", services: ["Fire Safety", "Electrical Safety"], since: "2020" },
+    { name: "United Hospital Ltd.", sector: "Healthcare & Education", location: "Dhaka, Bangladesh", services: ["Electrical Safety", "Building Safety"], since: "2021" },
+    { name: "BRAC University", sector: "Healthcare & Education", location: "Dhaka, Bangladesh", services: ["Fire Safety Audit", "Safety Training"], since: "2022" },
+    { name: "North South University", sector: "Healthcare & Education", location: "Dhaka, Bangladesh", services: ["Electrical Safety", "Fire Safety"], since: "2022" },
+    // International Clients
+    { name: "Al-Futtaim Group", sector: "International", location: "Dubai, UAE", services: ["Electrical Safety Audit"], since: "2021" },
+    { name: "Chenab Group", sector: "International", location: "Faisalabad, Pakistan", services: ["Fire Safety", "Electrical Safety"], since: "2019" },
+    { name: "Myanmar Garment Mfg. Assoc.", sector: "International", location: "Yangon, Myanmar", services: ["Safety Training", "Building Safety"], since: "2020" },
+    { name: "Texport Industries Pvt. Ltd.", sector: "International", location: "Tamil Nadu, India", services: ["Fire Safety Audit"], since: "2021" },
+    { name: "Selangor Industrial Corp.", sector: "International", location: "Kuala Lumpur, Malaysia", services: ["Electrical Safety", "Renewable Energy"], since: "2022" },
+    // Energy & Infrastructure
+    { name: "Rahimafrooz Solar", sector: "Energy & Infrastructure", location: "Dhaka, Bangladesh", services: ["Renewable Energy", "Electrical Design"], since: "2020" },
+    { name: "Solaric Bangladesh Ltd.", sector: "Energy & Infrastructure", location: "Dhaka, Bangladesh", services: ["Solar Installation", "Energy Audit"], since: "2021" },
+    { name: "Summit Power International", sector: "Energy & Infrastructure", location: "Singapore / Dhaka", services: ["Sub-Station Audit", "Electrical Safety"], since: "2022" },
+    { name: "Bangladesh Power Dev. Board", sector: "Energy & Infrastructure", location: "Dhaka, Bangladesh", services: ["Electrical Safety", "Safety Training"], since: "2021" },
+  ];
+
+  const sectors = ["All", "Apparel & Garments", "Commercial & Industrial", "Healthcare & Education", "International", "Energy & Infrastructure"];
+  const [activeSector, setActiveSector] = useState("All");
+  const filtered = activeSector === "All" ? clients : clients.filter((c) => c.sector === activeSector);
+
+  const sectorIcons: Record<string, typeof Bolt> = {
+    "Apparel & Garments": Factory,
+    "Commercial & Industrial": Building2,
+    "Healthcare & Education": GraduationCap,
+    "International": Globe,
+    "Energy & Infrastructure": Sun,
+  };
+
+  const sectorColors: Record<string, string> = {
+    "Apparel & Garments": "from-cyan-500 to-blue-600",
+    "Commercial & Industrial": "from-emerald-500 to-teal-600",
+    "Healthcare & Education": "from-rose-500 to-pink-600",
+    "International": "from-amber-500 to-orange-600",
+    "Energy & Infrastructure": "from-violet-500 to-purple-600",
+  };
+
+  const sectorCount = (sector: string) => sector === "All" ? clients.length : clients.filter((c) => c.sector === sector).length;
+
+  return (
+    <section id="clients" className="relative py-20 sm:py-32 overflow-hidden">
+      <SectionBG image="/services-bg.png" reverse />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-sm font-medium mb-6">
+            <Briefcase className="w-4 h-4" /> Trusted By Industry Leaders
+          </div>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-6">
+            Our <span className="bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent">Clients</span>
+          </h2>
+          <p className="text-lg text-white/50 max-w-2xl mx-auto">
+            We have proudly served over 500 organizations across 6 countries, delivering safety and engineering excellence
+          </p>
+        </div>
+
+        {/* Sector filter tabs */}
+        <div className="flex flex-wrap gap-2 justify-center mb-10">
+          {sectors.map((sector) => (
+            <button key={sector} onClick={() => setActiveSector(sector)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                activeSector === sector
+                  ? "bg-cyan-500/20 border border-cyan-500/50 text-cyan-400"
+                  : "bg-white/5 border border-white/10 text-white/50 hover:text-white hover:border-white/30"
+              }`}>
+              {sector} <span className="text-white/30 ml-1">({sectorCount(sector)})</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Client stats row */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+          {[
+            { value: "500+", label: "Organizations Served", icon: Building2 },
+            { value: "12+", label: "Apparel Groups", icon: Factory },
+            { value: "6", label: "Countries", icon: Globe },
+            { value: "98%", label: "Client Retention", icon: Star },
+          ].map((stat, i) => (
+            <div key={i} className="bg-white/5 backdrop-blur-md border border-cyan-500/20 rounded-2xl p-4 sm:p-5 text-center hover:border-cyan-500/40 transition-all group">
+              <stat.icon className="w-5 h-5 text-cyan-400 mx-auto mb-2 group-hover:animate-pulse" />
+              <div className="text-xl sm:text-2xl font-black text-white">{stat.value}</div>
+              <div className="text-xs text-white/40 mt-1">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Client cards grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filtered.map((client, i) => {
+            const SectorIcon = sectorIcons[client.sector] || Bolt;
+            const colorGrad = sectorColors[client.sector] || "from-cyan-500 to-blue-600";
+            return (
+              <div key={i} className="group bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5 hover:border-cyan-500/40 transition-all duration-300 hover:-translate-y-1">
+                <div className="flex items-start gap-3 mb-3">
+                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${colorGrad} flex items-center justify-center shrink-0 shadow-lg`}>
+                    <SectorIcon className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="text-white font-bold text-sm truncate group-hover:text-cyan-400 transition-colors">{client.name}</h4>
+                    <p className="text-white/40 text-xs">{client.location}</p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {client.services.map((s, j) => (
+                    <span key={j} className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/50">{s}</span>
+                  ))}
+                </div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-cyan-400/60 flex items-center gap-1">
+                    <Briefcase className="w-3 h-3" /> {client.sector}
+                  </span>
+                  <span className="text-white/30">Since {client.since}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Bottom summary */}
+        <div className="mt-12 text-center">
+          <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto">
+            <Award className="w-8 h-8 text-cyan-400 mx-auto mb-3" />
+            <h3 className="text-xl font-bold text-white mb-2">Trusted Partner for Safety Compliance</h3>
+            <p className="text-white/50 text-sm leading-relaxed mb-4">
+              Our clients trust us with their most critical safety needs. From Accord/Alliance remediation to NFPA compliance,
+              we deliver results that protect lives and assets. Many of our clients have been with us since our founding.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {["Accord Remediation", "Alliance Remediation", "NFPA 25/70E/101", "BNBC Compliance", "IEC/IEEE Standards"].map((badge, i) => (
+                <span key={i} className="text-[11px] px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">{badge}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Page 5: Gallery ──────────────────────────────────────
 function GallerySection() {
   const galleryItems = [
     { img: "/hero-bg.png", title: "Electrical Safety Systems", cat: "Electrical" },
@@ -697,7 +861,7 @@ function Footer() {
 export default function HomePage() {
   const [activePage, setActivePage] = useState(0);
 
-  const SECTION_IDS = ["hero", "about", "services", "gallery", "contact"];
+  const SECTION_IDS = ["hero", "about", "services", "clients", "gallery", "contact"];
 
   const scrollToSection = useCallback((index: number) => {
     setActivePage(index);
@@ -728,6 +892,7 @@ export default function HomePage() {
         <HeroSection onNavigate={scrollToSection} />
         <AboutSection />
         <ServicesSection />
+        <ClientsSection />
         <GallerySection />
         <ContactSection />
       </main>
