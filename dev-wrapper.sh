@@ -1,8 +1,10 @@
 #!/bin/bash
 cd /home/z/my-project
 while true; do
-  node node_modules/.bin/next dev -p 3000 &
+  echo "[$(date)] Starting Next.js dev server on port 3000..." >> /home/z/my-project/dev.log
+  node node_modules/.bin/next dev -p 3000 2>> /home/z/my-project/dev.log &
   SERVER_PID=$!
+  echo "[$(date)] Server PID: $SERVER_PID" >> /home/z/my-project/dev.log
   sleep 8
   
   # Keepalive loop
@@ -11,6 +13,6 @@ while true; do
     sleep 5
   done
   
-  echo "Server died, restarting..." >> /home/z/my-project/dev.log
+  echo "[$(date)] Server died, restarting in 3s..." >> /home/z/my-project/dev.log
   sleep 3
 done
