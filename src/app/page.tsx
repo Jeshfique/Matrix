@@ -10,6 +10,7 @@ import {
   CheckCircle, Star, Gauge,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 // ─── Navigation ───────────────────────────────────────────
 function Navigation({ activePage, onPageChange }: { activePage: number; onPageChange: (p: number) => void }) {
@@ -170,7 +171,7 @@ function ElectricParticles() {
 }
 
 // ─── Page 1: Hero ─────────────────────────────────────────
-function HeroSection() {
+function HeroSection({ onNavigate }: { onNavigate: (index: number) => void }) {
   const stats = [
     { value: "8+", label: "Years Experience", icon: Shield },
     { value: "500+", label: "Factories Served", icon: Factory },
@@ -212,10 +213,10 @@ function HeroSection() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
-          <Button size="lg" className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-black font-bold px-8 py-6 text-lg shadow-lg shadow-cyan-500/25 transition-all hover:shadow-cyan-500/40 hover:scale-105">
+          <Button size="lg" onClick={() => onNavigate(2)} className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-black font-bold px-8 py-6 text-lg shadow-lg shadow-cyan-500/25 transition-all hover:shadow-cyan-500/40 hover:scale-105">
             Our Services <ArrowRight className="w-5 h-5 ml-2" />
           </Button>
-          <Button variant="outline" size="lg" className="border-cyan-500/40 text-cyan-400 hover:bg-cyan-500/10 px-8 py-6 text-lg">
+          <Button variant="outline" size="lg" onClick={() => onNavigate(4)} className="border-cyan-500/40 text-cyan-400 hover:bg-cyan-500/10 px-8 py-6 text-lg">
             Get a Safety Audit
           </Button>
         </div>
@@ -480,6 +481,35 @@ function GallerySection() {
 
 // ─── Page 5: Contact ──────────────────────────────────────
 function ContactSection() {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    name: "",
+    org: "",
+    email: "",
+    service: "",
+    message: "",
+  });
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) {
+      toast({ title: "Missing fields", description: "Please fill in your name, email, and message.", variant: "destructive" });
+      return;
+    }
+    setSubmitting(true);
+    // Simulate submission
+    await new Promise((r) => setTimeout(r, 1200));
+    setSubmitting(false);
+    toast({
+      title: "Message Sent!",
+      description: "Thank you for reaching out. We'll get back to you within 24 hours.",
+    });
+    setFormData({ name: "", org: "", email: "", service: "", message: "" });
+  };
+
+  const inputCls = "w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 outline-none transition-all";
+
   const contactInfo = [
     { icon: Phone, label: "Phone", value: "+880 1711-487 756", sub: "+880 1766-678 112", color: "text-cyan-400" },
     { icon: Mail, label: "Email", value: "matrix@matrixgroup.com.bd", sub: "", color: "text-orange-400" },
@@ -506,24 +536,24 @@ function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           <div>
             <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 hover:border-cyan-500/30 transition-all">
-              <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-5" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-sm text-white/60 mb-2">Full Name</label>
-                    <input type="text" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 outline-none transition-all" placeholder="Your name" />
+                    <input type="text" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className={inputCls} placeholder="Your name" />
                   </div>
                   <div>
                     <label className="block text-sm text-white/60 mb-2">Organization</label>
-                    <input type="text" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 outline-none transition-all" placeholder="Company name" />
+                    <input type="text" value={formData.org} onChange={(e) => setFormData({ ...formData, org: e.target.value })} className={inputCls} placeholder="Company name" />
                   </div>
                 </div>
                 <div>
                   <label className="block text-sm text-white/60 mb-2">Email</label>
-                  <input type="email" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 outline-none transition-all" placeholder="your@email.com" />
+                  <input type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={inputCls} placeholder="your@email.com" />
                 </div>
                 <div>
                   <label className="block text-sm text-white/60 mb-2">Service Interest</label>
-                  <select className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white/70 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 outline-none transition-all">
+                  <select value={formData.service} onChange={(e) => setFormData({ ...formData, service: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white/70 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 outline-none transition-all">
                     <option value="">Select a service</option>
                     <option value="ess">Electrical Safety Solution</option>
                     <option value="fss">Fire Safety Solution</option>
@@ -537,10 +567,10 @@ function ContactSection() {
                 </div>
                 <div>
                   <label className="block text-sm text-white/60 mb-2">Message</label>
-                  <textarea rows={4} className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 outline-none transition-all resize-none" placeholder="Tell us about your project..." />
+                  <textarea rows={4} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className={`${inputCls} resize-none`} placeholder="Tell us about your project..." />
                 </div>
-                <Button type="submit" className="w-full bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-black font-bold py-6 text-lg shadow-lg shadow-cyan-500/25 transition-all hover:shadow-cyan-500/40 hover:scale-[1.02]">
-                  Send Message <ArrowRight className="w-5 h-5 ml-2" />
+                <Button type="submit" disabled={submitting} className="w-full bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 text-black font-bold py-6 text-lg shadow-lg shadow-cyan-500/25 transition-all hover:shadow-cyan-500/40 hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed">
+                  {submitting ? "Sending..." : <>Send Message <ArrowRight className="w-5 h-5 ml-2" /></>}
                 </Button>
               </form>
             </div>
@@ -646,7 +676,7 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col bg-black">
       <Navigation activePage={activePage} onPageChange={scrollToSection} />
       <main className="flex-1">
-        <div ref={(el) => { sectionRefs.current[0] = el; }}><HeroSection /></div>
+        <div ref={(el) => { sectionRefs.current[0] = el; }}><HeroSection onNavigate={scrollToSection} /></div>
         <div ref={(el) => { sectionRefs.current[1] = el; }}><AboutSection /></div>
         <div ref={(el) => { sectionRefs.current[2] = el; }}><ServicesSection /></div>
         <div ref={(el) => { sectionRefs.current[3] = el; }}><GallerySection /></div>
