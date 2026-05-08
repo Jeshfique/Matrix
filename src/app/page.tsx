@@ -137,34 +137,31 @@ function RotatingCube() {
 }
 
 // ─── Electric Particles (lightweight CSS, deterministic) ──
-// Using a simple seeded PRNG to avoid hydration mismatches
-function seededRandom(seed: number) {
-  const x = Math.sin(seed * 9301 + 49297) * 233280;
-  return x - Math.floor(x);
-}
+// Pre-computed particle positions to guarantee server/client match
+const PARTICLE_DATA = [
+  {l:72,t:14,d:2.3,dur:5.1,o:0.55},{l:38,t:87,d:4.1,dur:3.8,o:0.42},{l:55,t:33,d:0.8,dur:6.2,o:0.71},
+  {l:11,t:61,d:3.5,dur:4.4,o:0.38},{l:84,t:4,d:1.2,dur:5.9,o:0.63},{l:29,t:48,d:4.8,dur:3.2,o:0.47},
+  {l:66,t:79,d:0.5,dur:6.6,o:0.74},{l:43,t:22,d:2.9,dur:4.7,o:0.36},{l:91,t:56,d:3.8,dur:5.3,o:0.59},
+  {l:17,t:93,d:1.6,dur:3.5,o:0.44},{l:74,t:38,d:4.4,dur:6.1,o:0.68},{l:5,t:71,d:2.1,dur:4.1,o:0.51},
+  {l:59,t:16,d:0.3,dur:5.7,o:0.33},{l:33,t:84,d:3.2,dur:3.9,o:0.62},{l:81,t:47,d:4.6,dur:6.4,o:0.46},
+  {l:22,t:29,d:1.9,dur:4.5,o:0.73},{l:48,t:66,d:0.7,dur:5.5,o:0.39},{l:95,t:11,d:3.6,dur:3.3,o:0.57},
+  {l:14,t:52,d:2.7,dur:6.3,o:0.41},{l:69,t:88,d:4.3,dur:4.8,o:0.66},
+];
 
 function ElectricParticles() {
-  const particles = Array.from({ length: 20 }).map((_, i) => ({
-    left: seededRandom(i * 5 + 1) * 100,
-    top: seededRandom(i * 5 + 2) * 100,
-    delay: seededRandom(i * 5 + 3) * 5,
-    duration: 3 + seededRandom(i * 5 + 4) * 4,
-    opacity: 0.3 + seededRandom(i * 5 + 5) * 0.5,
-  }));
-
   return (
     <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
-      {particles.map((p, i) => (
+      {PARTICLE_DATA.map((p, i) => (
         <div
           key={i}
           className="absolute w-1 h-1 bg-cyan-400 rounded-full animate-float"
           style={{
-            left: `${p.left}%`,
-            top: `${p.top}%`,
-            animationDelay: `${p.delay}s`,
-            animationDuration: `${p.duration}s`,
-            opacity: p.opacity,
-            boxShadow: `0 0 6px rgba(0,212,255,0.6)`,
+            left: `${p.l}%`,
+            top: `${p.t}%`,
+            animationDelay: `${p.d}s`,
+            animationDuration: `${p.dur}s`,
+            opacity: p.o,
+            boxShadow: "0 0 6px rgba(0,212,255,0.6)",
           }}
         />
       ))}
